@@ -76,7 +76,7 @@ class Footer extends HTMLElement {
                         <div class="footer-col">
                             <h4>Contacto Directo</h4>
                             <ul>
-                                <li><a href="mailto:contacto@filogames.com">contacto@filogames.com</a></li>
+                                <li><a href="mailto:filogamesteam@gmail.com">filogamesteam@gmail.com</a></li>
                                 <li>Trujillo, Perú</li>
                                 <li style="color: var(--color-text-secondary); font-size: 0.85rem;">RUC: 20XXXXXXXXX</li>
                             </ul>

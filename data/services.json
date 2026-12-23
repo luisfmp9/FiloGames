@@ -2,7 +2,7 @@
   {
     "id": "videojuego-marca",
     "title": "Tu Videojuego de Marca",
-    "price": 5000,
+    "price": 15000,
     "currency": "USD",
     "pricePrefix": "desde",
     "features": [
@@ -20,7 +20,7 @@
   {
     "id": "sitio-web-completo",
     "title": "Sitio Web Profesional",
-    "price": 2099,
+    "price": 2799,
     "currency": "USD",
     "pricePrefix": "desde",
     "features": [
@@ -38,7 +38,7 @@
   {
     "id": "experiencias-ar-vr",
     "title": "Tus Experiencias AR/VR",
-    "price": 2499,
+    "price": 2799,
     "currency": "USD",
     "pricePrefix": "desde",
     "features": [
@@ -56,14 +56,18 @@
   {
     "id": "landing-page",
     "title": "Landing Page Profesional",
-    "price": 499,
+    "price": 799,
     "currency": "USD",
     "pricePrefix": "desde",
     "features": [
-      "Página de presentación única",
-      "Diseño impactante y efectivo",
+      "Página de presentación única, Personalizada y Optimizada",
       "Adaptable a móviles (Responsive)",
-      "Conexión con WhatsApp y Redes"
+      "Conexión con WhatsApp",
+      "Páginas Legales revisadas con Abogado (Términos y Condiciones de Uso, Política de Privacidad y Libro de Reclamaciones)",
+      "Configuraciones Estándar de SEO Técnico e información al compartir el enlace en redes sociales",
+      "Pruebas y Configuraciones Estándar para el Alta de la página en: Google Page Speed, Google Search Console y Cloudflare",
+      "Desarrollo y prueba de Formulario de Contacto con envío a correo electrónico",
+      "Año de copyright automático en el pie de página"
     ],
     "category": "web",
     "featured": false,

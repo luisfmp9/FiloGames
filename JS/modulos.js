@@ -78,7 +78,7 @@ class Footer extends HTMLElement {
                             <ul>
                                 <li><a href="mailto:filogamesteam@gmail.com">filogamesteam@gmail.com</a></li>
                                 <li>Trujillo, Perú</li>
-                                <li style="color: var(--color-text-secondary); font-size: 0.85rem;">RUC: 20XXXXXXXXX</li>
+                                <li style="color: var(--color-text-secondary); font-size: 0.85rem;">RUC: 20614031523</li>
                             </ul>
                         </div>
                     </div>

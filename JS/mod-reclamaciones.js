@@ -11,13 +11,13 @@ class Reclamaciones extends HTMLElement {
 
                 <div class="reclamaciones-empresa-box">
                     <div><strong>Razón Social:</strong> FILO GAMES S.A.C.</div>
-                    <div><strong>RUC:</strong> 20XXXXXXXXX</div>
+                    <div><strong>RUC:</strong> 20614031523</div>
                     <div><strong>Domicilio / Sede:</strong> Trujillo, La Libertad, Perú</div>
                     <div><strong>Correo:</strong> contacto@filogames.com</div>
                 </div>
 
                 <form id="form-reclamaciones" action="https://api.web3forms.com/submit" method="POST" class="contact-form">
-                    <input type="hidden" name="access_key" value="0127c141-1e7e-4df1-afb2-12425bb6d3e9">
+                    <input type="hidden" name="access_key" value="5ee7f75c-6441-4ef1-ab1c-fcd82f27dcf0">
                     <input type="hidden" name="subject" value="LIBRO DE RECLAMACIONES - FILO GAMES S.A.C.">
                     <input type="hidden" name="from_name" value="Libro de Reclamaciones Web">
                     <input type="hidden" id="hoja-codigo" name="codigo_hoja" value="">

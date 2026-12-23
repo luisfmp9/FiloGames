@@ -33,19 +33,63 @@ class Header extends HTMLElement {
 
 class Footer extends HTMLElement {
     connectedCallback() {
+        const añoActual = new Date().getFullYear();
+        
         this.innerHTML = `
             <footer class="footer">
-                <div class="container" style="padding: 40px 0;">
-                    <div class="footer-links">
-                        <a href="/politicas-privacidad">Política de Privacidad</a>
-                        <span>|</span>
-                        <a href="/terminos-condiciones">Términos y Condiciones</a>
+                <div class="container">
+                    <div class="footer-grid">
+                        <!-- Columna 1: Identidad -->
+                        <div class="footer-col">
+                            <h3 class="footer-brand">FILO GAMES</h3>
+                            <p class="footer-desc">
+                                Where #philosophy transforms into meaningful #videogames and #technology.
+                            </p>
+                        </div>
+
+                        <!-- Columna 2: Navegación -->
+                        <div class="footer-col">
+                            <h4>Navegación</h4>
+                            <ul>
+                                <li><a href="/">Inicio</a></li>
+                                <li><a href="/#proyectos">Proyectos</a></li>
+                                <li><a href="/#servicios">Servicios</a></li>
+                                <li><a href="/contacto">Contacto</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Columna 3: Legal y Libro de Reclamaciones -->
+                        <div class="footer-col">
+                            <h4>Legal</h4>
+                            <ul>
+                                <li><a href="/politicas-privacidad">Política de Privacidad</a></li>
+                                <li><a href="/terminos-condiciones">Términos y Condiciones</a></li>
+                                <li>
+                                    <a href="/libro-reclamaciones" class="reclamaciones-link">
+                                        📖 Libro de Reclamaciones
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Columna 4: Contacto Directo -->
+                        <div class="footer-col">
+                            <h4>Contacto Directo</h4>
+                            <ul>
+                                <li><a href="mailto:contacto@filogames.com">contacto@filogames.com</a></li>
+                                <li>Trujillo, Perú</li>
+                                <li style="color: var(--color-text-secondary); font-size: 0.85rem;">RUC: 20XXXXXXXXX</li>
+                            </ul>
+                        </div>
                     </div>
-                    <p>&copy; ${añoActual} Filo Games. Todos los derechos reservados.</p>
-                    <p style="color: var(--color-text-secondary); font-size: 0.9rem;">Hecho con ☕ y 🤔 en Perú.</p>
+
+                    <div class="footer-bottom">
+                        <p>&copy; ${añoActual} FILO GAMES S.A.C. Todos los derechos reservados.</p>
+                        <p class="footer-made">Hecho con ☕ y 🤔 en Perú.</p>
+                    </div>
                 </div>
             </footer>
-        `
+        `;
     }
 }
 

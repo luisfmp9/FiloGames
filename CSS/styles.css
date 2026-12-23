@@ -625,9 +625,160 @@ img {
 /* --- Footer --- */
 .footer {
     background-color: #000;
+    padding: 60px 0 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-brand {
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    color: #fff;
+}
+
+.footer-desc {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    max-width: 280px;
+}
+
+.footer-col h4 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #fff;
+    margin-bottom: 16px;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+.footer-col ul li a {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-col ul li a:hover {
+    color: #fff;
+}
+
+.reclamaciones-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    margin-top: 4px;
+    font-size: 0.85rem;
+}
+
+.reclamaciones-link:hover {
+    border-color: #fff;
+}
+
+.reclamaciones-empresa-box {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    padding: 20px;
+    background-color: var(--color-surface);
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px 20px;
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+}
+
+.reclamaciones-empresa-box strong {
+    color: var(--color-primary);
+}
+
+.reclamaciones-heading {
+    margin: 28px 0 14px;
+    font-size: 1.15rem;
+    color: var(--color-primary);
+}
+
+.reclamaciones-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.reclamaciones-check label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+}
+
+.reclamaciones-check input[type="checkbox"] {
+    margin-top: 4px;
+    accent-color: var(--color-secondary);
+}
+
+.reclamaciones-actions {
     text-align: center;
-    padding: 40px 0;
-    border-top: 1px solid #222;
+    margin-top: 24px;
+}
+
+.reclamaciones-estado {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 0.95rem;
+    color: var(--color-secondary);
+}
+
+.reclamaciones-comprobante {
+    max-width: 700px;
+    margin: 32px auto 0;
+    padding: 28px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-secondary);
+    border-radius: 12px;
+}
+
+.reclamaciones-comprobante p {
+    margin-bottom: 8px;
+    color: var(--color-text-secondary);
+}
+
+.reclamaciones-comprobante strong {
+    color: var(--color-primary);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
 }
 
 .features-grid {
@@ -1722,6 +1873,11 @@ img {
         0%, 100% { transform: scale(0.8); opacity: 0.5; }
         50% { transform: scale(1.2); opacity: 1; }
     }
+
+    .reclamaciones-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
 }
 
 /* --- Responsive Design --- */
@@ -1788,5 +1944,34 @@ img {
     .about-hero-image {
         order: -1; /* Mueve la imagen arriba del texto en móvil */
         max-height: 40vh;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media print {
+    mi-header, mi-footer, mi-music, #form-reclamaciones, .section-subtitle, h2, #btn-imprimir-reclamo {
+        display: none !important;
+    }
+    body {
+        background: #fff;
+        color: #000;
+    }
+    .reclamaciones-comprobante {
+        border: 1px solid #000;
+        color: #000;
     }
 }

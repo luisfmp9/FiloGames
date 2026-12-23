@@ -13,7 +13,7 @@ class Reclamaciones extends HTMLElement {
                     <div><strong>Razón Social:</strong> FILO GAMES S.A.C.</div>
                     <div><strong>RUC:</strong> 20614031523</div>
                     <div><strong>Domicilio / Sede:</strong> Trujillo, La Libertad, Perú</div>
-                    <div><strong>Correo:</strong> contacto@filogames.com</div>
+                    <div><strong>Correo:</strong> filogamesteam@gmail.com</div>
                 </div>
 
                 <form id="form-reclamaciones" action="https://api.web3forms.com/submit" method="POST" class="contact-form">
@@ -188,7 +188,7 @@ class Reclamaciones extends HTMLElement {
                 estadoEl.textContent = 'Registro enviado correctamente.';
                 comprobante.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             } catch (err) {
-                estadoEl.textContent = `Error al enviar: ${err.message}. Escribe a contacto@filogames.com.`;
+                estadoEl.textContent = `Error al enviar: ${err.message}. Escribe a filogamesteam@gmail.com.`;
             } finally {
                 btnEnviar.disabled = false;
                 btnEnviar.textContent = 'Enviar Hoja de Reclamación';

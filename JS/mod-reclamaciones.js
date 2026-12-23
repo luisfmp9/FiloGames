@@ -1,7 +1,5 @@
 class Reclamaciones extends HTMLElement {
     connectedCallback() {
-        const hoy = new Date().toISOString().split('T')[0];
-
         this.innerHTML = `
             <section id="reclamaciones" class="container">
                 <h2>Libro de Reclamaciones</h2>
@@ -21,7 +19,7 @@ class Reclamaciones extends HTMLElement {
                     <input type="hidden" name="subject" value="LIBRO DE RECLAMACIONES - FILO GAMES S.A.C.">
                     <input type="hidden" name="from_name" value="Libro de Reclamaciones Web">
                     <input type="hidden" id="hoja-codigo" name="codigo_hoja" value="">
-                    <input type="hidden" name="fecha_registro" value="${hoy}">
+                    <input type="hidden" name="fecha_registro" value="">
                     <input type="checkbox" name="botcheck" style="display: none;">
 
                     <h3 class="reclamaciones-heading">1. Identificación del consumidor</h3>
@@ -125,6 +123,12 @@ class Reclamaciones extends HTMLElement {
         this.bindEvents();
     }
 
+    obtenerFechaLocalISO() {
+        const ahora = new Date();
+        const offsetMs = ahora.getTimezoneOffset() * 60 * 1000;
+        return new Date(ahora.getTime() - offsetMs).toISOString().split('T')[0];
+    }
+
     generarCodigo() {
         const año = new Date().getFullYear();
         const random = Math.floor(100000 + Math.random() * 900000);
@@ -153,12 +157,41 @@ class Reclamaciones extends HTMLElement {
         form?.addEventListener('submit', async (e) => {
             e.preventDefault();
 
-            const codigo = this.generarCodigo();
+            const ahora = new Date();
+            const fechaPeru = new Intl.DateTimeFormat('es-PE', {
+                timeZone: 'America/Lima',
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            }).format(ahora); // Ej: 22/12/2026
+
+            const horaPeru = new Intl.DateTimeFormat('es-PE', {
+                timeZone: 'America/Lima',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            }).format(ahora).replaceAll(':', ''); // Ej: 214012
+
+            const fechaCompacta = fechaPeru.split('/').reverse().join(''); // 20261222
+            const formData = new FormData(form);
+            const tipoTexto = String(formData.get('tipo_reclamacion') || 'REG');
+            const prefijoTipo = tipoTexto.toLowerCase().startsWith('que') ? 'QUE' : 'REC';
+
+            const bytes = new Uint8Array(2);
+            crypto.getRandomValues(bytes);
+            const sufijo = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+
+            const codigo = `FG-LR-${fechaCompacta}-${horaPeru}-${prefijoTipo}-${sufijo}`;
+
             const codigoInput = this.querySelector('#hoja-codigo');
             if (codigoInput) codigoInput.value = codigo;
+            formData.set('codigo_hoja', codigo);
 
-            const formData = new FormData(form);
-            // Web3Forms usa replyto para responder directo al cliente
+            const fechaInput = form.querySelector('input[name="fecha_registro"]');
+            if (fechaInput) fechaInput.value = fechaPeru;
+            formData.set('fecha_registro', fechaPeru);
+
             const emailCliente = formData.get('email');
             if (emailCliente) formData.set('replyto', emailCliente);
 
@@ -177,10 +210,11 @@ class Reclamaciones extends HTMLElement {
                     throw new Error(data.message || 'No se pudo registrar el reclamo.');
                 }
 
+                // Aquí es donde rellenas el comprobante (justo tras confirmar el envío)
                 this.querySelector('#comp-codigo').textContent = codigo;
-                this.querySelector('#comp-fecha').textContent = formData.get('fecha_registro');
+                this.querySelector('#comp-fecha').textContent = fechaPeru;
                 this.querySelector('#comp-nombre').textContent = formData.get('nombre_completo');
-                this.querySelector('#comp-tipo').textContent = formData.get('tipo_reclamacion');
+                this.querySelector('#comp-tipo').textContent = tipoTexto;
 
                 comprobante.style.display = 'block';
                 form.reset();
@@ -194,6 +228,7 @@ class Reclamaciones extends HTMLElement {
                 btnEnviar.textContent = 'Enviar Hoja de Reclamación';
             }
         });
+
     }
 }
 
